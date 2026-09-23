@@ -2,12 +2,12 @@ Summary:	XML 1.0 parser - Ming32 cross version
 Summary(pl.UTF-8):	Analizator składni XML-a 1.0 - wersja skrośna dla Ming32
 %define		realname		expat
 Name:		crossmingw32-%{realname}
-Version:	2.8.4
+Version:	2.8.5
 Release:	1
 License:	MIT
 Group:		Development/Libraries
 Source0:	https://downloads.sourceforge.net/expat/%{realname}-%{version}.tar.xz
-# Source0-md5:	5191131c5e0f68ff2c0dba654d31ee7a
+# Source0-md5:	11f840549587e813c2afaf068467e8fd
 URL:		http://www.libexpat.org/
 BuildRequires:	autoconf >= 2.69
 BuildRequires:	automake
@@ -93,6 +93,8 @@ Biblioteka DLL expat dla Windows.
 %{__automake}
 # remove SIZEOF_VOID_P define, see buildconf.sh
 %{__sed} -i -e '/^\/\* The size of `void \*/,/^$/ d' expat_config.h.in
+# rand_s() requires at least Vista
+CPPFLAGS="%{rpmcppflags} -DWINVER=0x0600"
 %configure \
 	--build=i686-pc-linux-gnu \
 	--host=%{target} \

@@ -2,15 +2,15 @@ Summary:	XML 1.0 parser - Ming32 cross version
 Summary(pl.UTF-8):	Analizator składni XML-a 1.0 - wersja skrośna dla Ming32
 %define		realname		expat
 Name:		crossmingw32-%{realname}
-Version:	2.10.0
+Version:	2.11.0
 Release:	1
 License:	MIT
 Group:		Development/Libraries
 Source0:	https://downloads.sourceforge.net/expat/%{realname}-%{version}.tar.xz
-# Source0-md5:	8acc7a0749ef59fd17e6b19494cf0bc8
+# Source0-md5:	90d463c3335cb0450fd31a8ecad50d1c
 URL:		http://www.libexpat.org/
 BuildRequires:	autoconf >= 2.69
-BuildRequires:	automake
+BuildRequires:	automake >= 1:1.13
 BuildRequires:	crossmingw32-gcc >= 1:3.2
 BuildRequires:	libtool >= 2:2.4
 BuildRequires:	sed >= 4.0
